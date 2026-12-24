@@ -2,7 +2,7 @@ CS-22551 — 分布式存储 · Bug Fixing（副本仲裁与 term 围栏）交�
 
 公开仓库（public，匿名可 clone）：
 https://github.com/2060yxz/cs22551-diststorage-replication
-【交付 commit：以 clone 后的 HEAD 为准】v1 冻结版可用 tag `v1-frozen` 取回（= 83ec1fc49c181b57d3837c80ffe8496192787081，40 个文件）；本版只更正三处计数口径（verify.py 检查数 24→28、参考解改动行数 20→21、判分分母 20→19）并补齐本正文，env/、solution/、rubric 条目与测试用例一字未动。
+【交付 commit：以 clone 后的 HEAD 为准】v1 冻结版可用 tag `v1-frozen` 取回（= 83ec1fc49c181b57d3837c80ffe8496192787081，32 个文件）；本版只更正三处计数口径（verify.py 检查数 24→28、参考解改动行数 20→21、判分分母 20→19）并补齐本正文，env/、solution/、rubric 条目与测试用例一字未动。
 核验：git clone 上述地址 → git rev-parse HEAD 回显该 commit；git ls-tree -r --name-only HEAD | wc -l = 33；git ls-tree -r --name-only HEAD | grep -c pycache = 0。
 仓库根另有 `AC对照与复跑.md`（四条验收逐条落点 + 可复跑命令 + 期望输出）与 `solution_text.md`（本正文的仓内副本）。
 本正文只写仓库地址，不含压缩包或网盘直链；所有复跑命令都用仓库相对路径，原始回显一律在仓库内。
