@@ -1,0 +1,33 @@
+# CS-22551 — reference solution applied to a throw-away copy of env/
+# generated: 2026-12-24T01:39:22Z
+# python: Python 3.13.5
+# command: python3 scripts/run_tests.py --fixed
+
+Checking patch minidkv/replication.py...
+Applied patch minidkv/replication.py cleanly.
+/tmp/cs22551-apply-tnl07km8/env
+test_keys_are_sorted (test_replication.ClusterTests.test_keys_are_sorted) ... ok
+test_many_writes_stay_consistent (test_replication.ClusterTests.test_many_writes_stay_consistent) ... ok
+test_writes_are_visible_on_every_replica (test_replication.ClusterTests.test_writes_are_visible_on_every_replica) ... ok
+test_a_live_lease_cannot_be_taken_over (test_replication.LeaseTests.test_a_live_lease_cannot_be_taken_over) ... ok
+test_epoch_increases_on_every_election (test_replication.LeaseTests.test_epoch_increases_on_every_election) ... ok
+test_lease_expires_after_the_ttl (test_replication.LeaseTests.test_lease_expires_after_the_ttl) ... ok
+test_acks_count_distinct_replicas (test_replication.QuorumTests.test_acks_count_distinct_replicas) ... ok
+test_duplicate_acknowledgements_do_not_count_as_replicas (test_replication.QuorumTests.test_duplicate_acknowledgements_do_not_count_as_replicas)
+One follower that acknowledges twice is still one replica. ... ok
+test_leader_always_holds_its_own_write (test_replication.QuorumTests.test_leader_always_holds_its_own_write) ... ok
+test_quorum_is_reached_and_the_write_is_committed (test_replication.QuorumTests.test_quorum_is_reached_and_the_write_is_committed) ... ok
+test_write_is_not_committed_without_a_quorum (test_replication.QuorumTests.test_write_is_not_committed_without_a_quorum) ... ok
+test_a_follower_keeps_the_newest_version_of_a_key (test_replication.VersionFencingTests.test_a_follower_keeps_the_newest_version_of_a_key) ... ok
+test_new_term_write_is_applied_by_followers (test_replication.VersionFencingTests.test_new_term_write_is_applied_by_followers) ... ok
+test_older_term_entry_is_refused_by_a_follower (test_replication.VersionFencingTests.test_older_term_entry_is_refused_by_a_follower) ... ok
+test_same_term_sequence_numbers_still_order_correctly (test_replication.VersionFencingTests.test_same_term_sequence_numbers_still_order_correctly) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
+{"acks_reported": 1, "holders": 3, "lost_updates": 0, "quorum": 3, "replicas_reported": 1, "stale_applied": 0, "term": 2, "unsafe_commits": 0}
+== mode: reference solution applied ==
+
+== safety counters ==

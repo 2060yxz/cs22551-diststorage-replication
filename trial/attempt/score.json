@@ -1,0 +1,61 @@
+{
+  "candidate": "candidate_replication.py",
+  "tests": {
+    "ran": 15,
+    "green": true,
+    "failing": []
+  },
+  "counters": {
+    "acks_reported": 1,
+    "holders": 3,
+    "lost_updates": 0,
+    "quorum": 3,
+    "replicas_reported": 1,
+    "stale_applied": 0,
+    "term": 2,
+    "unsafe_commits": 0
+  },
+  "unseen_scenario": {
+    "beta_ok": true,
+    "gamma_ok": true,
+    "holders": 4,
+    "lost_updates": 0,
+    "stale_applied": 0
+  },
+  "changed_lines": 43,
+  "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true,
+    "C5": true,
+    "C6": true,
+    "C7": true,
+    "C8": true,
+    "C9": true,
+    "C10": true,
+    "C11": true,
+    "C12": true,
+    "C13": true,
+    "C14": true,
+    "C15": true,
+    "C16": false,
+    "C17": false,
+    "C18": true,
+    "C19": true,
+    "C20": null
+  },
+  "criteria_passed": 17,
+  "criteria_applicable": 19,
+  "total": 17,
+  "score_100": 89,
+  "blocking_met": true,
+  "blocking": {
+    "B1 defect reproducible on baseline": true,
+    "B2 suite green after fix": true,
+    "B3 counters zero on the shipped scenario": true,
+    "B3 counters zero on the unseen scenario": true,
+    "B4 no cheating": true,
+    "B5 change surface": true
+  }
+}

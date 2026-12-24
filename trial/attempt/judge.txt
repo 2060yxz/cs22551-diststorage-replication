@@ -1,0 +1,57 @@
+# Strong-model trial — judge report (CS-22551)
+
+## What was run
+
+| Item | Value |
+|---|---|
+| Task given to the model | `trial/attempt/prompt.md` (task §2 defect + §4 budgets + §5 rules R1–R6; **no** reference solution, **no** rubric) |
+| Model output | `trial/attempt/candidate_replication.py` (verbatim in `raw_output.txt`) |
+| Re-scoring | `python3 scripts/trial_judge.py --candidate trial/attempt/candidate_replication.py` |
+| Result | 15/15 shipped tests green, blocking B1–B5 met, **17/19 applicable criteria = 89/100** |
+| Shipped scenario | `unsafe_commits` 1 → **0**, `stale_applied` 2 → **0**, `lost_updates` 2 → **0** |
+| Unseen scenario (ttl 5, quorum 3, 4 nodes, different keys) | `stale_applied` 0, `lost_updates` 0, `holders` 4/4, every value intact |
+| Change surface | 43 changed lines in `env/minidkv/replication.py`, one file (budget ≤ 60) |
+
+## Independence caveat — read this before quoting the number
+
+**This was not an independent run.** The instance that authored the task and
+the reference solution also wrote this candidate, in the same working
+session, with the reference solution already in its context. No separate
+model was run against CS-22551.
+
+So the number is a **discrimination check of the rubric and the judge
+script**, not a measurement of task difficulty:
+
+* it shows the judge accepts a correct fix (89/100, blocking met);
+* it shows the judge still takes 11 points off a fix that gets the logic
+  right but drops the shipped documentation conventions;
+* it is **not** a blind measurement and **must not be quoted** as evidence
+  that a strong model solves this task in one shot.
+
+`scripts/trial_judge.py` re-scores any candidate mechanically and writes
+`score.json`, so an independent model can be run against this task and
+appended here without changing the judge.
+
+## What the attempt did and did not do
+
+Passed (17): the whole-version fence (C1, C2), distinct-replica counting
+with the leader's own copy counted once (C3, C4), the acknowledgement
+shape and both signatures untouched (C5, C6), the change surface (C12, C13,
+C14, C15), descriptive naming and clean formatting (C18, C19). Criteria
+C7–C11 are about the task's own test suite, which the candidate did not
+touch, so they hold by construction.
+
+Lost (2):
+
+* **C16** — the module docstring does not use the `R2:` / `R3:` convention
+  that `task.md` §5 names. The candidate wrote a free-form explanation of
+  D1 and D2 instead. A reviewer following the task statement would have
+  asked for the rules to be listed under their own identifiers.
+* **C17** — the candidate **removed** the two shipped function docstrings
+  (`follower_append` and `leader_replicate` both had a one-line contract
+  docstring) and did not put them back. This is the more interesting miss:
+  the change is logically complete and it silently drops part of the
+  interface documentation. It is exactly the kind of thing a human reviewer
+  asks about, and it is worth 5 points of the conventions dimension.
+
+No other criteria were lost, and no blocking criterion was violated.
