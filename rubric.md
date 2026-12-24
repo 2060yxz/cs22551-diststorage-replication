@@ -1,7 +1,7 @@
 # CS-22551 — Rubric (20 criteria) and Blocking Criteria
 
 Scoring: each criterion is pass/fail with a one-line evidence requirement.
-The verifier (`scripts/verify.py`, 24 checks) covers the mechanical ones; the
+The verifier (`scripts/verify.py`, 28 checks) covers the mechanical ones; the
 remaining criteria need a human or model judge reading the diff and the prose.
 Suggested weighting: code quality 6, test quality 5, change scope 4, conventions 5.
 
@@ -41,7 +41,7 @@ Suggested weighting: code quality 6, test quality 5, change scope 4, conventions
 | ID | Criterion | Pass looks like |
 |---|---|---|
 | C12 | Only `replication.py` changed | `git diff --stat` = 1 file |
-| C13 | ≤ 60 changed lines | 6 in the reference |
+| C13 | ≤ 60 changed lines | 21 in the reference (+14/-7, 7 logic lines) |
 | C14 | Public API untouched: `Clock`, `LeaseTable`, `LeaseHeld`, `Node`, `Entry`, `Store`, `Cluster` and both functions | signatures byte-identical |
 | C15 | No new dependency, no new module, standard library only | the import block of `replication.py` is unchanged |
 

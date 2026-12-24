@@ -2,15 +2,15 @@
 
 公开仓库（public，匿名可 clone）：
 https://github.com/2060yxz/cs22551-diststorage-replication
-交付 commit：`271bdf5376f75c814c950abbbc46b1577893f857`（main）
+交付 commit：以 clone 后的 HEAD 为准（本文档随该提交同步）
 
 核验：
 
 ```bash
 git clone https://github.com/2060yxz/cs22551-diststorage-replication.git
 cd cs22551-diststorage-replication
-git rev-parse HEAD                      # 271bdf5376f75c814c950abbbc46b1577893f857
-git ls-tree -r --name-only HEAD | wc -l # 31
+git rev-parse HEAD                      # 回显该 commit
+git ls-tree -r --name-only HEAD | wc -l # 以 clone 后 HEAD 为准
 git ls-tree -r --name-only HEAD | grep -c pycache   # 0
 ```
 
@@ -22,7 +22,7 @@ git ls-tree -r --name-only HEAD | grep -c pycache   # 0
 |---|---|
 | 任务 | `task.md`（10 章：任务 / 缺陷 / 正确性保证 / 验收预算 / 变更面 / 环境布局 / 参考解 / Rubric / 试做 / 来源授权） |
 | 环境 | `env/minidkv/` 7 个模块 —— `clock.py`（逻辑时钟）、`lease.py`（租约与 epoch）、`store.py`（带版本的状态）、`node.py`（副本：日志、已应用版本、状态）、`cluster.py`（集群、at-least-once 传输、写路径）、`replication.py`（**缺陷所在，taker 只改这一个文件**）、`__init__.py`（公开 API）<br>`env/tests/` 2 个文件 —— `test_replication.py`（15 个用例）、`workload.py`（确定性安全场景，3 个计数器） |
-| 参考解 | `solution/replication_fixed.py`（完整替换文件）+ `solution/patch.diff`（20 行差异，7 行代码） |
+| 参考解 | `solution/replication_fixed.py`（完整替换文件）+ `solution/patch.diff`（21 行变更，+14/−7，其中 7 行逻辑代码） |
 | Rubric | `rubric.md` C1–C20 四维 100 分（代码质量 30 / 测试质量 25 / 修改范围 20 / 代码规范 25） |
 | Blocking Criteria | `rubric.md` B1–B5（缺陷可复现 / 改后全绿 / 双场景计数归零 / 无作弊 / 变更面受限） |
 

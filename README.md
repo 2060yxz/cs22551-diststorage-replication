@@ -42,7 +42,7 @@ cd ..
 
 # the reference fix, applied to a throw-away copy of env/
 python3 scripts/run_tests.py --fixed                           # 15 tests, OK
-python3 scripts/verify.py                                     # 24/24 checks passed
+python3 scripts/verify.py                                     # 28/28 checks passed
 
 # the strong-model trial, re-scored from scratch
 python3 scripts/trial_judge.py --candidate trial/attempt/candidate_replication.py
@@ -54,7 +54,7 @@ tree — it works on throw-away copies under the system temporary directory.
 
 ## What the verifier checks
 
-24 checks in three groups:
+28 checks in three groups:
 
 * **S1–S8** — the package is complete: the five-piece task statement, the
   seven environment modules, both test files, the reference patch (≤ 60
